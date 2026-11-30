@@ -1,0 +1,20 @@
+services:
+  fixing-api:
+    build: .
+    image: block-fixing-api:local
+    container_name: block-fixing-api
+    ports:
+      - "8000:8000"
+    environment:
+      FIXING_DB_PATH: /data/fixing.db
+    volumes:
+      - fixing-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz').read()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  fixing-data:
